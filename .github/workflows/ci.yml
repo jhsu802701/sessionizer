@@ -15,7 +15,7 @@ jobs:
 
     services:
       postgres:
-        image: postgres:13
+        image: postgres:latest
         env:
           POSTGRES_DB: sessionizer_test
           POSTGRES_USER: vagrant
@@ -33,3 +33,9 @@ jobs:
           working-directory: ./src
       - name: Show Ruby version
         run: ruby -v
+      - name: Prepare database and run tests
+        env:
+          RAILS_ENV: test
+        run: |
+          bundle exec rake db:create db:migrate db:test:prepare
+          bundle exec rake test
