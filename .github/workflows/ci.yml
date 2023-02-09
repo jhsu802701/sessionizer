@@ -16,6 +16,7 @@ jobs:
     services:
       postgres:
         image: postgres:latest
+        ports: ["5432:5432"]
         env:
           POSTGRES_DB: sessionizer_test
           POSTGRES_USER: vagrant
