@@ -18,10 +18,9 @@ jobs:
         image: postgres:latest
         ports: ["5432:5432"]
         env:
-          POSTGRES_HOST: localhost
-          POSTGRES_DB: sessionizer_test
-          POSTGRES_USER: vagrant
-          POSTGRES_PASSWORD: vagrant
+          POSTGRES_DB: rubymn2_db
+          POSTGRES_USER: agent007
+          POSTGRES_PASSWORD: BondJamesBond
 
     steps:
       - uses: actions/checkout@v3
@@ -38,6 +37,10 @@ jobs:
       - name: Prepare database and run tests
         env:
           RAILS_ENV: test
+          POSTGRES_HOST: localhost
+          POSTGRES_DB: rubymn2_db
+          POSTGRES_USER: agent007
+          POSTGRES_PASSWORD: BondJamesBond
         run: |
           bundle exec rake db:create db:migrate db:test:prepare
           bundle exec rake test
